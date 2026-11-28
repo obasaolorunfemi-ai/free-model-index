@@ -4,14 +4,14 @@
   "models": [
     {
       "model": "baidu/ernie-5.5-flash-preview:free",
-      "probes": 2,
-      "n": 2,
+      "probes": 3,
+      "n": 3,
       "outcomes": {
         "usable": 2,
         "usable_late": 0,
         "unusable": 0,
         "timeout": 0,
-        "rate_limited_upstream": 0,
+        "rate_limited_upstream": 1,
         "rate_limited_other": 0,
         "withdrawn": 0,
         "unavailable": 0,
@@ -19,16 +19,16 @@
         "restricted": 0,
         "probe_budget": 0
       },
-      "usableRate": 100,
+      "usableRate": 66.7,
       "latencyP50Ms": 1185,
       "latencyP95Ms": 1251
     },
     {
       "model": "google/gemma-4-26b-a4b-it:free",
-      "probes": 2,
-      "n": 2,
+      "probes": 3,
+      "n": 3,
       "outcomes": {
-        "usable": 0,
+        "usable": 1,
         "usable_late": 0,
         "unusable": 0,
         "timeout": 0,
@@ -40,16 +40,16 @@
         "restricted": 0,
         "probe_budget": 0
       },
-      "usableRate": 0,
-      "latencyP50Ms": null,
-      "latencyP95Ms": null
+      "usableRate": 33.3,
+      "latencyP50Ms": 947,
+      "latencyP95Ms": 947
     },
     {
       "model": "google/gemma-4-31b-it:free",
-      "probes": 2,
-      "n": 2,
+      "probes": 3,
+      "n": 3,
       "outcomes": {
-        "usable": 0,
+        "usable": 1,
         "usable_late": 0,
         "unusable": 0,
         "timeout": 0,
@@ -61,18 +61,18 @@
         "restricted": 0,
         "probe_budget": 0
       },
-      "usableRate": 0,
-      "latencyP50Ms": null,
-      "latencyP95Ms": null
+      "usableRate": 33.3,
+      "latencyP50Ms": 1365,
+      "latencyP95Ms": 1365
     },
     {
       "model": "liquid/lfm-3-1.7b:free",
-      "probes": 2,
-      "n": 2,
+      "probes": 3,
+      "n": 3,
       "outcomes": {
         "usable": 0,
         "usable_late": 0,
-        "unusable": 1,
+        "unusable": 2,
         "timeout": 0,
         "rate_limited_upstream": 1,
         "rate_limited_other": 0,
@@ -84,14 +84,14 @@
       },
       "usableRate": 0,
       "latencyP50Ms": 800,
-      "latencyP95Ms": 800
+      "latencyP95Ms": 965
     },
     {
       "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-      "probes": 2,
-      "n": 2,
+      "probes": 3,
+      "n": 3,
       "outcomes": {
-        "usable": 2,
+        "usable": 3,
         "usable_late": 0,
         "unusable": 0,
         "timeout": 0,
@@ -104,15 +104,15 @@
         "probe_budget": 0
       },
       "usableRate": 100,
-      "latencyP50Ms": 621,
+      "latencyP50Ms": 1058,
       "latencyP95Ms": 14282
     },
     {
       "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "probes": 2,
-      "n": 2,
+      "probes": 3,
+      "n": 3,
       "outcomes": {
-        "usable": 2,
+        "usable": 3,
         "usable_late": 0,
         "unusable": 0,
         "timeout": 0,
@@ -125,17 +125,17 @@
         "probe_budget": 0
       },
       "usableRate": 100,
-      "latencyP50Ms": 2786,
+      "latencyP50Ms": 2962,
       "latencyP95Ms": 3794
     },
     {
       "model": "nvidia/nemotron-3.5-lightning:free",
-      "probes": 2,
-      "n": 2,
+      "probes": 3,
+      "n": 3,
       "outcomes": {
         "usable": 0,
         "usable_late": 0,
-        "unusable": 2,
+        "unusable": 3,
         "timeout": 0,
         "rate_limited_upstream": 0,
         "rate_limited_other": 0,
@@ -146,15 +146,15 @@
         "probe_budget": 0
       },
       "usableRate": 0,
-      "latencyP50Ms": 1244,
+      "latencyP50Ms": 1322,
       "latencyP95Ms": 1657
     },
     {
       "model": "nvidia/nemotron-3.5-super-vl:free",
-      "probes": 2,
-      "n": 2,
+      "probes": 3,
+      "n": 3,
       "outcomes": {
-        "usable": 2,
+        "usable": 3,
         "usable_late": 0,
         "unusable": 0,
         "timeout": 0,
@@ -167,15 +167,15 @@
         "probe_budget": 0
       },
       "usableRate": 100,
-      "latencyP50Ms": 952,
+      "latencyP50Ms": 959,
       "latencyP95Ms": 982
     },
     {
       "model": "particle-ai/particle-1:free",
-      "probes": 2,
-      "n": 2,
+      "probes": 3,
+      "n": 3,
       "outcomes": {
-        "usable": 2,
+        "usable": 3,
         "usable_late": 0,
         "unusable": 0,
         "timeout": 0,
@@ -188,15 +188,15 @@
         "probe_budget": 0
       },
       "usableRate": 100,
-      "latencyP50Ms": 442,
-      "latencyP95Ms": 448
+      "latencyP50Ms": 448,
+      "latencyP95Ms": 530
     },
     {
       "model": "recursive/flint-v1.0:free",
-      "probes": 2,
-      "n": 2,
+      "probes": 3,
+      "n": 3,
       "outcomes": {
-        "usable": 1,
+        "usable": 2,
         "usable_late": 0,
         "unusable": 1,
         "timeout": 0,
@@ -208,7 +208,7 @@
         "restricted": 0,
         "probe_budget": 0
       },
-      "usableRate": 50,
+      "usableRate": 66.7,
       "latencyP50Ms": 5326,
       "latencyP95Ms": 9801
     }
