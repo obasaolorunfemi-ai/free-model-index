@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01T02:36:59.772Z",
+  "updated": "2026-12-01T21:33:52.574Z",
   "models": {
     "apodex/apodex-1.1-mini:free": {
       "kind": "chat",
@@ -93,14 +93,21 @@
     },
     "particle-ai/particle-1:free": {
       "kind": "chat",
-      "status": "active",
+      "status": "gone",
       "firstSeen": "2026-11-13",
-      "lastSeen": "2026-12-01"
+      "lastSeen": "2026-12-01",
+      "goneAt": "2026-12-01"
     },
     "recursive/flint-v1.0:free": {
       "kind": "chat",
       "status": "active",
       "firstSeen": "2026-11-03",
+      "lastSeen": "2026-12-01"
+    },
+    "scaledown/toolcall:free": {
+      "kind": "chat",
+      "status": "active",
+      "firstSeen": "2026-12-01",
       "lastSeen": "2026-12-01"
     },
     "thinkingmachines/inkling-2-small:free": {

@@ -30,3 +30,5 @@
 {"ts":"2026-11-23T03:47:29.592Z","model":"dots-studio/dots-3-note-preview:free","event":"returned","kind":"chat"}
 {"ts":"2026-11-24T23:05:55.806Z","model":"dots-studio/dots-3-note-preview:free","event":"removed","kind":"chat"}
 {"ts":"2026-11-27T12:45:31.243Z","model":"inclusionai/ling-3.2-flash:free","event":"removed","kind":"chat"}
+{"ts":"2026-12-01T21:33:52.574Z","model":"scaledown/toolcall:free","event":"added","kind":"chat"}
+{"ts":"2026-12-01T21:33:52.574Z","model":"particle-ai/particle-1:free","event":"removed","kind":"chat"}
