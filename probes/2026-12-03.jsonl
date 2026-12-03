@@ -10,3 +10,6 @@
 {"ts":"2026-12-03T18:05:22.496Z","v":"1.0","prompt":"32a374b7c194","model":"particle-ai/particle-1:free","outcome":"rate_limited_upstream","status":429,"ms":8110}
 {"ts":"2026-12-03T18:05:34.108Z","v":"1.0","prompt":"32a374b7c194","model":"recursive/flint-v1.1:free","outcome":"usable","status":200,"ms":2818,"answeredChars":49,"provider":"Recursive"}
 {"ts":"2026-12-03T18:05:40.427Z","v":"1.0","prompt":"32a374b7c194","model":"scaledown/toolcall:free","outcome":"other","status":400,"ms":44}
+{"ts":"2026-12-03T19:40:52.596Z","v":"1.0","prompt":"32a374b7c194","model":"particle-ai/particle-1:free","outcome":"rate_limited_upstream","status":429,"ms":8284}
+{"ts":"2026-12-03T19:41:04.383Z","v":"1.0","prompt":"32a374b7c194","model":"recursive/flint-v1.1:free","outcome":"usable","status":200,"ms":2917,"answeredChars":49,"provider":"Recursive"}
+{"ts":"2026-12-03T19:41:10.801Z","v":"1.0","prompt":"32a374b7c194","model":"~recursive/flint-latest:free","outcome":"usable","status":200,"ms":2831,"answeredChars":49,"provider":"Recursive"}

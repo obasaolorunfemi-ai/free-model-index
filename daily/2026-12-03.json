@@ -4,10 +4,10 @@
   "models": [
     {
       "model": "~recursive/flint-latest:free",
-      "probes": 1,
-      "n": 1,
+      "probes": 2,
+      "n": 2,
       "outcomes": {
-        "usable": 1,
+        "usable": 2,
         "usable_late": 0,
         "unusable": 0,
         "timeout": 0,
@@ -20,7 +20,7 @@
         "probe_budget": 0
       },
       "usableRate": 100,
-      "latencyP50Ms": 4780,
+      "latencyP50Ms": 2831,
       "latencyP95Ms": 4780
     },
     {
@@ -193,14 +193,14 @@
     },
     {
       "model": "particle-ai/particle-1:free",
-      "probes": 1,
-      "n": 1,
+      "probes": 2,
+      "n": 2,
       "outcomes": {
         "usable": 0,
         "usable_late": 0,
         "unusable": 0,
         "timeout": 0,
-        "rate_limited_upstream": 1,
+        "rate_limited_upstream": 2,
         "rate_limited_other": 0,
         "withdrawn": 0,
         "unavailable": 0,
@@ -214,10 +214,10 @@
     },
     {
       "model": "recursive/flint-v1.1:free",
-      "probes": 1,
-      "n": 1,
+      "probes": 2,
+      "n": 2,
       "outcomes": {
-        "usable": 1,
+        "usable": 2,
         "usable_late": 0,
         "unusable": 0,
         "timeout": 0,
@@ -231,7 +231,7 @@
       },
       "usableRate": 100,
       "latencyP50Ms": 2818,
-      "latencyP95Ms": 2818
+      "latencyP95Ms": 2917
     },
     {
       "model": "scaledown/toolcall:free",

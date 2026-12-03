@@ -32,3 +32,7 @@
 {"ts":"2026-11-27T12:45:31.243Z","model":"inclusionai/ling-3.2-flash:free","event":"removed","kind":"chat"}
 {"ts":"2026-12-01T21:33:52.574Z","model":"scaledown/toolcall:free","event":"added","kind":"chat"}
 {"ts":"2026-12-01T21:33:52.574Z","model":"particle-ai/particle-1:free","event":"removed","kind":"chat"}
+{"ts":"2026-12-03T19:40:52.195Z","model":"~recursive/flint-latest:free","event":"added","kind":"chat"}
+{"ts":"2026-12-03T19:40:52.195Z","model":"particle-ai/particle-1:free","event":"returned","kind":"chat"}
+{"ts":"2026-12-03T19:40:52.195Z","model":"recursive/flint-v1.1:free","event":"added","kind":"chat"}
+{"ts":"2026-12-03T19:40:52.195Z","model":"recursive/flint-v1.0:free","event":"removed","kind":"chat"}
