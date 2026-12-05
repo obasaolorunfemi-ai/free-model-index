@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-04T19:16:06.787Z",
+  "updated": "2026-12-05T01:55:01.262Z",
   "models": {
     "~recursive/flint-latest:free": {
       "kind": "chat",
       "status": "active",
       "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-04"
+      "lastSeen": "2026-12-05"
     },
     "apodex/apodex-1.1-mini:free": {
       "kind": "chat",
@@ -18,7 +18,7 @@
       "kind": "chat",
       "status": "active",
       "firstSeen": "2026-11-11",
-      "lastSeen": "2026-12-04"
+      "lastSeen": "2026-12-05"
     },
     "cohere/north-mini-code:free": {
       "kind": "excluded",
@@ -38,13 +38,13 @@
       "kind": "chat",
       "status": "active",
       "firstSeen": "2026-11-03",
-      "lastSeen": "2026-12-04"
+      "lastSeen": "2026-12-05"
     },
     "google/gemma-4-31b-it:free": {
       "kind": "chat",
       "status": "active",
       "firstSeen": "2026-11-03",
-      "lastSeen": "2026-12-04"
+      "lastSeen": "2026-12-05"
     },
     "inclusionai/ling-3.2-flash:free": {
       "kind": "chat",
@@ -64,19 +64,19 @@
       "kind": "chat",
       "status": "active",
       "firstSeen": "2026-11-07",
-      "lastSeen": "2026-12-04"
+      "lastSeen": "2026-12-05"
     },
     "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
       "kind": "chat",
       "status": "active",
       "firstSeen": "2026-11-03",
-      "lastSeen": "2026-12-04"
+      "lastSeen": "2026-12-05"
     },
     "nvidia/nemotron-3-ultra-550b-a55b:free": {
       "kind": "chat",
       "status": "active",
       "firstSeen": "2026-11-03",
-      "lastSeen": "2026-12-04"
+      "lastSeen": "2026-12-05"
     },
     "nvidia/nemotron-3.5-content-safety:free": {
       "kind": "excluded",
@@ -89,19 +89,19 @@
       "kind": "chat",
       "status": "active",
       "firstSeen": "2026-11-03",
-      "lastSeen": "2026-12-04"
+      "lastSeen": "2026-12-05"
     },
     "nvidia/nemotron-3.5-super-vl:free": {
       "kind": "chat",
       "status": "active",
       "firstSeen": "2026-11-03",
-      "lastSeen": "2026-12-04"
+      "lastSeen": "2026-12-05"
     },
     "particle-ai/particle-1:free": {
       "kind": "chat",
       "status": "active",
       "firstSeen": "2026-11-13",
-      "lastSeen": "2026-12-04"
+      "lastSeen": "2026-12-05"
     },
     "recursive/flint-v1.0:free": {
       "kind": "chat",
@@ -114,13 +114,13 @@
       "kind": "chat",
       "status": "active",
       "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-04"
+      "lastSeen": "2026-12-05"
     },
     "scaledown/toolcall:free": {
       "kind": "chat",
       "status": "active",
       "firstSeen": "2026-12-01",
-      "lastSeen": "2026-12-04"
+      "lastSeen": "2026-12-05"
     },
     "thinkingmachines/inkling-2-small:free": {
       "kind": "chat",
