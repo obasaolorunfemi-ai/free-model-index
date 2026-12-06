@@ -1,0 +1,12 @@
+{"ts":"2026-12-06T07:21:39.478Z","v":"1.0","prompt":"32a374b7c194","model":"~recursive/flint-latest:free","outcome":"usable","status":200,"ms":2170,"answeredChars":49,"provider":"Recursive"}
+{"ts":"2026-12-06T07:21:45.150Z","v":"1.0","prompt":"32a374b7c194","model":"baidu/ernie-5.5-flash-preview:free","outcome":"usable","status":200,"ms":906,"answeredChars":46,"provider":"Baidu"}
+{"ts":"2026-12-06T07:21:49.557Z","v":"1.0","prompt":"32a374b7c194","model":"google/gemma-4-26b-a4b-it:free","outcome":"rate_limited_upstream","status":429,"ms":95}
+{"ts":"2026-12-06T07:21:53.154Z","v":"1.0","prompt":"32a374b7c194","model":"google/gemma-4-31b-it:free","outcome":"rate_limited_upstream","status":429,"ms":64}
+{"ts":"2026-12-06T07:21:56.720Z","v":"1.0","prompt":"32a374b7c194","model":"liquid/lfm-3-1.7b:free","outcome":"usable","status":200,"ms":883,"answeredChars":55,"provider":"Liquid"}
+{"ts":"2026-12-06T07:22:01.107Z","v":"1.0","prompt":"32a374b7c194","model":"nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","outcome":"usable","status":200,"ms":750,"answeredChars":55,"provider":"Nvidia"}
+{"ts":"2026-12-06T07:22:05.359Z","v":"1.0","prompt":"32a374b7c194","model":"nvidia/nemotron-3-ultra-550b-a55b:free","outcome":"usable","status":200,"ms":5455,"answeredChars":55,"provider":"Nvidia"}
+{"ts":"2026-12-06T07:22:14.318Z","v":"1.0","prompt":"32a374b7c194","model":"nvidia/nemotron-3.5-lightning:free","outcome":"unusable","status":200,"ms":1592,"answeredChars":0,"invalid":"empty","provider":"Nvidia"}
+{"ts":"2026-12-06T07:22:19.414Z","v":"1.0","prompt":"32a374b7c194","model":"nvidia/nemotron-3.5-super-vl:free","outcome":"usable","status":200,"ms":1166,"answeredChars":49,"provider":"Nvidia"}
+{"ts":"2026-12-06T07:22:24.083Z","v":"1.0","prompt":"32a374b7c194","model":"particle-ai/particle-1:free","outcome":"usable","status":200,"ms":13453,"answeredChars":46,"provider":"Particle AI"}
+{"ts":"2026-12-06T07:22:41.039Z","v":"1.0","prompt":"32a374b7c194","model":"recursive/flint-v1.1:free","outcome":"usable","status":200,"ms":2516,"answeredChars":49,"provider":"Recursive"}
+{"ts":"2026-12-06T07:22:47.057Z","v":"1.0","prompt":"32a374b7c194","model":"scaledown/toolcall:free","outcome":"other","status":400,"ms":53}
