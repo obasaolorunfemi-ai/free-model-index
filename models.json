@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T01:21:10.604Z",
+  "updated": "2026-12-07T09:58:39.244Z",
   "models": {
     "~recursive/flint-latest:free": {
       "kind": "chat",
@@ -16,9 +16,10 @@
     },
     "baidu/ernie-5.5-flash-preview:free": {
       "kind": "chat",
-      "status": "active",
+      "status": "gone",
       "firstSeen": "2026-11-11",
-      "lastSeen": "2026-12-07"
+      "lastSeen": "2026-12-07",
+      "goneAt": "2026-12-07"
     },
     "cohere/north-mini-code:free": {
       "kind": "excluded",
