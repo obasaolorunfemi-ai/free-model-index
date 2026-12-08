@@ -1,0 +1,11 @@
+{"ts":"2026-12-08T10:51:32.965Z","v":"1.0","prompt":"32a374b7c194","model":"~recursive/flint-latest:free","outcome":"usable","status":200,"ms":5094,"answeredChars":49,"provider":"Recursive"}
+{"ts":"2026-12-08T10:51:41.560Z","v":"1.0","prompt":"32a374b7c194","model":"google/gemma-4-26b-a4b-it:free","outcome":"rate_limited_upstream","status":429,"ms":208}
+{"ts":"2026-12-08T10:51:45.272Z","v":"1.0","prompt":"32a374b7c194","model":"google/gemma-4-31b-it:free","outcome":"rate_limited_upstream","status":429,"ms":95}
+{"ts":"2026-12-08T10:51:48.867Z","v":"1.0","prompt":"32a374b7c194","model":"liquid/lfm-3-1.7b:free","outcome":"unusable","status":200,"ms":1097,"answeredChars":0,"invalid":"empty","provider":"Liquid"}
+{"ts":"2026-12-08T10:51:53.467Z","v":"1.0","prompt":"32a374b7c194","model":"nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","outcome":"usable","status":200,"ms":1012,"answeredChars":55,"provider":"Nvidia"}
+{"ts":"2026-12-08T10:51:57.983Z","v":"1.0","prompt":"32a374b7c194","model":"nvidia/nemotron-3-ultra-550b-a55b:free","outcome":"usable","status":200,"ms":2170,"answeredChars":55,"provider":"Nvidia"}
+{"ts":"2026-12-08T10:52:03.656Z","v":"1.0","prompt":"32a374b7c194","model":"nvidia/nemotron-3.5-lightning:free","outcome":"unusable","status":200,"ms":1889,"answeredChars":0,"invalid":"empty","provider":"Nvidia"}
+{"ts":"2026-12-08T10:52:09.048Z","v":"1.0","prompt":"32a374b7c194","model":"nvidia/nemotron-3.5-super-vl:free","outcome":"usable","status":200,"ms":1366,"answeredChars":49,"provider":"Nvidia"}
+{"ts":"2026-12-08T10:52:13.917Z","v":"1.0","prompt":"32a374b7c194","model":"particle-ai/particle-1:free","outcome":"rate_limited_upstream","status":429,"ms":8109}
+{"ts":"2026-12-08T10:52:25.529Z","v":"1.0","prompt":"32a374b7c194","model":"recursive/flint-v1.1:free","outcome":"usable","status":200,"ms":3397,"answeredChars":49,"provider":"Recursive"}
+{"ts":"2026-12-08T10:52:32.429Z","v":"1.0","prompt":"32a374b7c194","model":"scaledown/toolcall:free","outcome":"other","status":400,"ms":44}
