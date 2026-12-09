@@ -10,3 +10,4 @@
 {"ts":"2026-12-09T01:50:11.509Z","v":"1.0","prompt":"32a374b7c194","model":"particle-ai/particle-1:free","outcome":"rate_limited_upstream","status":429,"ms":8083}
 {"ts":"2026-12-09T01:50:23.093Z","v":"1.0","prompt":"32a374b7c194","model":"recursive/flint-v1.1:free","outcome":"usable","status":200,"ms":3029,"answeredChars":49,"provider":"Recursive"}
 {"ts":"2026-12-09T01:50:29.625Z","v":"1.0","prompt":"32a374b7c194","model":"scaledown/toolcall:free","outcome":"other","status":400,"ms":37}
+{"ts":"2026-12-09T07:44:58.320Z","v":"1.0","prompt":"32a374b7c194","model":"meta/muse-ember-1.1:free","outcome":"unusable","status":200,"ms":1151,"answeredChars":0,"invalid":"empty","provider":"Google"}
