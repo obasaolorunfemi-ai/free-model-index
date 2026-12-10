@@ -1,0 +1,11 @@
+{"ts":"2026-12-10T14:20:34.402Z","v":"1.0","prompt":"32a374b7c194","model":"~recursive/flint-latest:free","outcome":"usable","status":200,"ms":5771,"answeredChars":49,"provider":"Recursive"}
+{"ts":"2026-12-10T14:20:43.674Z","v":"1.0","prompt":"32a374b7c194","model":"google/gemma-4-26b-a4b-it:free","outcome":"rate_limited_upstream","status":429,"ms":198}
+{"ts":"2026-12-10T14:20:47.375Z","v":"1.0","prompt":"32a374b7c194","model":"google/gemma-4-31b-it:free","outcome":"rate_limited_upstream","status":429,"ms":491}
+{"ts":"2026-12-10T14:20:51.368Z","v":"1.0","prompt":"32a374b7c194","model":"liquid/lfm-3-1.7b:free","outcome":"unusable","status":200,"ms":883,"answeredChars":0,"invalid":"empty","provider":"Liquid"}
+{"ts":"2026-12-10T14:20:55.754Z","v":"1.0","prompt":"32a374b7c194","model":"meta/muse-ember-1.1:free","outcome":"unusable","status":200,"ms":2212,"answeredChars":0,"invalid":"empty","provider":"Google"}
+{"ts":"2026-12-10T14:21:01.470Z","v":"1.0","prompt":"32a374b7c194","model":"nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","outcome":"usable","status":200,"ms":588,"answeredChars":55,"provider":"Nvidia"}
+{"ts":"2026-12-10T14:21:05.561Z","v":"1.0","prompt":"32a374b7c194","model":"nvidia/nemotron-3-ultra-550b-a55b:free","outcome":"usable","status":200,"ms":6302,"answeredChars":49,"provider":"Nvidia"}
+{"ts":"2026-12-10T14:21:15.366Z","v":"1.0","prompt":"32a374b7c194","model":"nvidia/nemotron-3.5-lightning:free","outcome":"unusable","status":200,"ms":1974,"answeredChars":0,"invalid":"empty","provider":"Nvidia"}
+{"ts":"2026-12-10T14:21:20.840Z","v":"1.0","prompt":"32a374b7c194","model":"nvidia/nemotron-3.5-super-vl:free","outcome":"usable","status":200,"ms":2258,"answeredChars":49,"provider":"Nvidia"}
+{"ts":"2026-12-10T14:21:26.602Z","v":"1.0","prompt":"32a374b7c194","model":"recursive/flint-v1.1:free","outcome":"usable","status":200,"ms":3376,"answeredChars":49,"provider":"Recursive"}
+{"ts":"2026-12-10T14:21:33.479Z","v":"1.0","prompt":"32a374b7c194","model":"scaledown/toolcall:free","outcome":"other","status":400,"ms":29}
