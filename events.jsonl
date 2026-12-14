@@ -39,3 +39,5 @@
 {"ts":"2026-12-07T09:58:39.244Z","model":"baidu/ernie-5.5-flash-preview:free","event":"removed","kind":"chat"}
 {"ts":"2026-12-09T07:44:57.961Z","model":"meta/muse-ember-1.1:free","event":"added","kind":"chat"}
 {"ts":"2026-12-10T14:36:14.673Z","model":"particle-ai/particle-1:free","event":"removed","kind":"chat"}
+{"ts":"2026-12-14T10:51:59.896Z","model":"~z-ai/glm-latest:free","event":"added","kind":"chat"}
+{"ts":"2026-12-14T10:51:59.896Z","model":"z-ai/glm-5.3:free","event":"added","kind":"chat"}

@@ -9,3 +9,5 @@
 {"ts":"2026-12-14T06:23:29.933Z","v":"1.0","prompt":"32a374b7c194","model":"nvidia/nemotron-3.5-super-vl:free","outcome":"usable","status":200,"ms":1047,"answeredChars":49,"provider":"Nvidia"}
 {"ts":"2026-12-14T06:23:34.483Z","v":"1.0","prompt":"32a374b7c194","model":"recursive/flint-v1.1:free","outcome":"usable","status":200,"ms":5022,"answeredChars":49,"provider":"Recursive"}
 {"ts":"2026-12-14T06:23:43.008Z","v":"1.0","prompt":"32a374b7c194","model":"scaledown/toolcall:free","outcome":"other","status":400,"ms":31}
+{"ts":"2026-12-14T10:52:00.186Z","v":"1.0","prompt":"32a374b7c194","model":"z-ai/glm-5.3:free","outcome":"rate_limited_upstream","status":429,"ms":500}
+{"ts":"2026-12-14T10:52:04.187Z","v":"1.0","prompt":"32a374b7c194","model":"~z-ai/glm-latest:free","outcome":"rate_limited_upstream","status":429,"ms":658}
