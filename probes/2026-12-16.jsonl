@@ -12,3 +12,4 @@
 {"ts":"2026-12-16T03:42:08.837Z","v":"1.0","prompt":"32a374b7c194","model":"scaledown/toolcall-fast:free","outcome":"other","status":400,"ms":47}
 {"ts":"2026-12-16T03:42:12.384Z","v":"1.0","prompt":"32a374b7c194","model":"scaledown/toolcall:free","outcome":"other","status":400,"ms":85}
 {"ts":"2026-12-16T03:42:15.971Z","v":"1.0","prompt":"32a374b7c194","model":"z-ai/glm-5.3:free","outcome":"rate_limited_upstream","status":429,"ms":425}
+{"ts":"2026-12-16T04:25:19.322Z","v":"1.0","prompt":"32a374b7c194","model":"scaledown/toolcall-fast:free","outcome":"other","status":400,"ms":159}

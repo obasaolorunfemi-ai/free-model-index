@@ -41,3 +41,4 @@
 {"ts":"2026-12-10T14:36:14.673Z","model":"particle-ai/particle-1:free","event":"removed","kind":"chat"}
 {"ts":"2026-12-14T10:51:59.896Z","model":"~z-ai/glm-latest:free","event":"added","kind":"chat"}
 {"ts":"2026-12-14T10:51:59.896Z","model":"z-ai/glm-5.3:free","event":"added","kind":"chat"}
+{"ts":"2026-12-16T04:25:18.918Z","model":"scaledown/toolcall-fast:free","event":"added","kind":"chat"}
