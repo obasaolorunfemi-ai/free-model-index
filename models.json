@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T04:25:18.918Z",
+  "updated": "2026-12-16T16:06:44.183Z",
   "models": {
     "~recursive/flint-latest:free": {
       "kind": "chat",
@@ -75,9 +75,10 @@
     },
     "meta/muse-ember-1.1:free": {
       "kind": "chat",
-      "status": "active",
+      "status": "gone",
       "firstSeen": "2026-12-09",
-      "lastSeen": "2026-12-16"
+      "lastSeen": "2026-12-16",
+      "goneAt": "2026-12-16"
     },
     "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
       "kind": "chat",
