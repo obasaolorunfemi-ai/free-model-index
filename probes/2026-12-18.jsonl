@@ -11,3 +11,16 @@
 {"ts":"2026-12-18T05:09:49.973Z","v":"1.0","prompt":"32a374b7c194","model":"scaledown/toolcall-fast:free","outcome":"other","status":400,"ms":72}
 {"ts":"2026-12-18T05:09:53.548Z","v":"1.0","prompt":"32a374b7c194","model":"scaledown/toolcall:free","outcome":"other","status":400,"ms":48}
 {"ts":"2026-12-18T05:09:57.097Z","v":"1.0","prompt":"32a374b7c194","model":"z-ai/glm-5.3:free","outcome":"rate_limited_upstream","status":429,"ms":339}
+{"ts":"2026-12-18T14:57:02.729Z","v":"1.0","prompt":"32a374b7c194","model":"~recursive/flint-latest:free","outcome":"usable","status":200,"ms":13921,"answeredChars":49,"provider":"Recursive"}
+{"ts":"2026-12-18T14:57:20.154Z","v":"1.0","prompt":"32a374b7c194","model":"~z-ai/glm-latest:free","outcome":"usable","status":200,"ms":4933,"answeredChars":49,"provider":"Decart"}
+{"ts":"2026-12-18T14:57:28.590Z","v":"1.0","prompt":"32a374b7c194","model":"google/gemma-4-26b-a4b-it:free","outcome":"rate_limited_upstream","status":429,"ms":407}
+{"ts":"2026-12-18T14:57:32.499Z","v":"1.0","prompt":"32a374b7c194","model":"google/gemma-4-31b-it:free","outcome":"rate_limited_upstream","status":429,"ms":106}
+{"ts":"2026-12-18T14:57:36.109Z","v":"1.0","prompt":"32a374b7c194","model":"liquid/lfm-3-1.7b:free","outcome":"unusable","status":200,"ms":673,"answeredChars":0,"invalid":"empty","provider":"Liquid"}
+{"ts":"2026-12-18T14:57:40.285Z","v":"1.0","prompt":"32a374b7c194","model":"nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","outcome":"usable","status":200,"ms":691,"answeredChars":55,"provider":"Nvidia"}
+{"ts":"2026-12-18T14:57:44.479Z","v":"1.0","prompt":"32a374b7c194","model":"nvidia/nemotron-3-ultra-550b-a55b:free","outcome":"timeout","ms":45003}
+{"ts":"2026-12-18T14:58:32.984Z","v":"1.0","prompt":"32a374b7c194","model":"nvidia/nemotron-3.5-lightning:free","outcome":"unusable","status":200,"ms":4597,"answeredChars":0,"invalid":"empty","provider":"Nvidia"}
+{"ts":"2026-12-18T14:58:41.083Z","v":"1.0","prompt":"32a374b7c194","model":"nvidia/nemotron-3.5-super-vl:free","outcome":"usable","status":200,"ms":1684,"answeredChars":49,"provider":"Nvidia"}
+{"ts":"2026-12-18T14:58:46.270Z","v":"1.0","prompt":"32a374b7c194","model":"recursive/flint-v1.1:free","outcome":"usable","status":200,"ms":5760,"answeredChars":49,"provider":"Recursive"}
+{"ts":"2026-12-18T14:58:55.534Z","v":"1.0","prompt":"32a374b7c194","model":"scaledown/toolcall-fast:free","outcome":"other","status":400,"ms":25}
+{"ts":"2026-12-18T14:58:59.060Z","v":"1.0","prompt":"32a374b7c194","model":"scaledown/toolcall:free","outcome":"other","status":400,"ms":31}
+{"ts":"2026-12-18T14:59:02.593Z","v":"1.0","prompt":"32a374b7c194","model":"z-ai/glm-5.3:free","outcome":"unusable","status":200,"ms":3297,"answeredChars":0,"invalid":"empty","provider":"Decart"}
