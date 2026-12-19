@@ -12,3 +12,4 @@
 {"ts":"2026-12-19T05:00:14.972Z","v":"1.0","prompt":"32a374b7c194","model":"scaledown/toolcall-fast:free","outcome":"other","status":400,"ms":31}
 {"ts":"2026-12-19T05:00:18.504Z","v":"1.0","prompt":"32a374b7c194","model":"scaledown/toolcall:free","outcome":"other","status":400,"ms":78}
 {"ts":"2026-12-19T05:00:22.082Z","v":"1.0","prompt":"32a374b7c194","model":"z-ai/glm-5.3:free","outcome":"rate_limited_upstream","status":429,"ms":348}
+{"ts":"2026-12-19T08:09:10.470Z","v":"1.0","prompt":"32a374b7c194","model":"prime-intellect/intellect-4:free","outcome":"unusable","status":200,"ms":1196,"answeredChars":0,"invalid":"empty","provider":"PrimeIntellect"}
