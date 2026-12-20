@@ -1,0 +1,14 @@
+{"ts":"2026-12-20T04:49:42.227Z","v":"1.0","prompt":"32a374b7c194","model":"~recursive/flint-latest:free","outcome":"usable","status":200,"ms":4405,"answeredChars":49,"provider":"Recursive"}
+{"ts":"2026-12-20T04:49:50.136Z","v":"1.0","prompt":"32a374b7c194","model":"~z-ai/glm-latest:free","outcome":"rate_limited_upstream","status":429,"ms":355}
+{"ts":"2026-12-20T04:49:53.995Z","v":"1.0","prompt":"32a374b7c194","model":"google/gemma-4-26b-a4b-it:free","outcome":"rate_limited_upstream","status":429,"ms":60}
+{"ts":"2026-12-20T04:49:57.556Z","v":"1.0","prompt":"32a374b7c194","model":"google/gemma-4-31b-it:free","outcome":"rate_limited_upstream","status":429,"ms":71}
+{"ts":"2026-12-20T04:50:01.131Z","v":"1.0","prompt":"32a374b7c194","model":"liquid/lfm-3-1.7b:free","outcome":"unusable","status":200,"ms":729,"answeredChars":0,"invalid":"empty","provider":"Liquid"}
+{"ts":"2026-12-20T04:50:05.362Z","v":"1.0","prompt":"32a374b7c194","model":"nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","outcome":"usable","status":200,"ms":825,"answeredChars":55,"provider":"Nvidia"}
+{"ts":"2026-12-20T04:50:09.687Z","v":"1.0","prompt":"32a374b7c194","model":"nvidia/nemotron-3-ultra-550b-a55b:free","outcome":"other","status":400,"ms":39}
+{"ts":"2026-12-20T04:50:13.228Z","v":"1.0","prompt":"32a374b7c194","model":"nvidia/nemotron-3.5-lightning:free","outcome":"unusable","status":200,"ms":1426,"answeredChars":0,"invalid":"empty","provider":"Nvidia"}
+{"ts":"2026-12-20T04:50:18.158Z","v":"1.0","prompt":"32a374b7c194","model":"nvidia/nemotron-3.5-super-vl:free","outcome":"usable","status":200,"ms":7030,"answeredChars":49,"provider":"Nvidia"}
+{"ts":"2026-12-20T04:50:28.689Z","v":"1.0","prompt":"32a374b7c194","model":"prime-intellect/intellect-4:free","outcome":"rate_limited_upstream","status":429,"ms":76}
+{"ts":"2026-12-20T04:50:32.268Z","v":"1.0","prompt":"32a374b7c194","model":"recursive/flint-v1.1:free","outcome":"usable","status":200,"ms":4296,"answeredChars":49,"provider":"Recursive"}
+{"ts":"2026-12-20T04:50:40.065Z","v":"1.0","prompt":"32a374b7c194","model":"scaledown/toolcall-fast:free","outcome":"other","status":400,"ms":29}
+{"ts":"2026-12-20T04:50:43.596Z","v":"1.0","prompt":"32a374b7c194","model":"scaledown/toolcall:free","outcome":"other","status":400,"ms":29}
+{"ts":"2026-12-20T04:50:47.126Z","v":"1.0","prompt":"32a374b7c194","model":"z-ai/glm-5.3:free","outcome":"rate_limited_upstream","status":429,"ms":391}
