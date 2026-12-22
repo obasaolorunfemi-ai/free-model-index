@@ -45,3 +45,4 @@
 {"ts":"2026-12-16T16:06:44.183Z","model":"meta/muse-ember-1.1:free","event":"removed","kind":"chat"}
 {"ts":"2026-12-19T08:09:10.062Z","model":"prime-intellect/intellect-4:free","event":"added","kind":"chat"}
 {"ts":"2026-12-22T16:58:03.889Z","model":"particle-ai/particle-1:free","event":"returned","kind":"chat"}
+{"ts":"2026-12-22T22:10:21.690Z","model":"scaledown/toolcall-fast:free","event":"removed","kind":"chat"}

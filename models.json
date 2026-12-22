@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T16:58:03.889Z",
+  "updated": "2026-12-22T22:10:21.690Z",
   "models": {
     "~recursive/flint-latest:free": {
       "kind": "chat",
@@ -138,9 +138,10 @@
     },
     "scaledown/toolcall-fast:free": {
       "kind": "chat",
-      "status": "active",
+      "status": "gone",
       "firstSeen": "2026-12-16",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-22",
+      "goneAt": "2026-12-22"
     },
     "scaledown/toolcall:free": {
       "kind": "chat",
