@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T09:10:05.548Z",
+  "updated": "2026-12-22T16:58:03.889Z",
   "models": {
     "~recursive/flint-latest:free": {
       "kind": "chat",
@@ -113,10 +113,9 @@
     },
     "particle-ai/particle-1:free": {
       "kind": "chat",
-      "status": "gone",
+      "status": "active",
       "firstSeen": "2026-11-13",
-      "lastSeen": "2026-12-09",
-      "goneAt": "2026-12-10"
+      "lastSeen": "2026-12-22"
     },
     "prime-intellect/intellect-4:free": {
       "kind": "chat",

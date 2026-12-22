@@ -27,3 +27,4 @@
 {"ts":"2026-12-22T15:50:40.327Z","v":"1.0","prompt":"32a374b7c194","model":"scaledown/toolcall-fast:free","outcome":"other","status":400,"ms":57}
 {"ts":"2026-12-22T15:50:43.886Z","v":"1.0","prompt":"32a374b7c194","model":"scaledown/toolcall:free","outcome":"other","status":400,"ms":27}
 {"ts":"2026-12-22T15:50:47.415Z","v":"1.0","prompt":"32a374b7c194","model":"z-ai/glm-5.3:free","outcome":"rate_limited_upstream","status":429,"ms":365}
+{"ts":"2026-12-22T16:58:04.251Z","v":"1.0","prompt":"32a374b7c194","model":"particle-ai/particle-1:free","outcome":"rate_limited_upstream","status":429,"ms":328}
