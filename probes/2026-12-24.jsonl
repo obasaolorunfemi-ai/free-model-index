@@ -26,3 +26,17 @@
 {"ts":"2026-12-24T15:39:52.742Z","v":"1.0","prompt":"32a374b7c194","model":"recursive/flint-v1.1:free","outcome":"usable","status":200,"ms":6069,"answeredChars":49,"provider":"Recursive"}
 {"ts":"2026-12-24T15:40:02.311Z","v":"1.0","prompt":"32a374b7c194","model":"scaledown/toolcall:free","outcome":"other","status":400,"ms":40}
 {"ts":"2026-12-24T15:40:05.854Z","v":"1.0","prompt":"32a374b7c194","model":"z-ai/glm-5.3:free","outcome":"rate_limited_upstream","status":429,"ms":371}
+{"ts":"2026-12-24T21:15:23.812Z","v":"1.0","prompt":"32a374b7c194","model":"~recursive/flint-latest:free","outcome":"usable","status":200,"ms":5804,"answeredChars":49,"provider":"Recursive"}
+{"ts":"2026-12-24T21:15:33.117Z","v":"1.0","prompt":"32a374b7c194","model":"~z-ai/glm-latest:free","outcome":"rate_limited_upstream","status":429,"ms":393}
+{"ts":"2026-12-24T21:15:37.014Z","v":"1.0","prompt":"32a374b7c194","model":"google/gemma-4-26b-a4b-it:free","outcome":"rate_limited_upstream","status":429,"ms":86}
+{"ts":"2026-12-24T21:15:40.603Z","v":"1.0","prompt":"32a374b7c194","model":"google/gemma-4-31b-it:free","outcome":"rate_limited_upstream","status":429,"ms":87}
+{"ts":"2026-12-24T21:15:44.193Z","v":"1.0","prompt":"32a374b7c194","model":"liquid/lfm-3-1.7b:free","outcome":"unusable","status":200,"ms":1125,"answeredChars":0,"invalid":"empty","provider":"Liquid"}
+{"ts":"2026-12-24T21:15:48.822Z","v":"1.0","prompt":"32a374b7c194","model":"nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","outcome":"usable","status":200,"ms":1246,"answeredChars":55,"provider":"Nvidia"}
+{"ts":"2026-12-24T21:15:53.571Z","v":"1.0","prompt":"32a374b7c194","model":"nvidia/nemotron-3-ultra-550b-a55b:free","outcome":"withdrawn","status":404,"ms":102}
+{"ts":"2026-12-24T21:15:57.176Z","v":"1.0","prompt":"32a374b7c194","model":"nvidia/nemotron-3.5-lightning:free","outcome":"unusable","status":200,"ms":3688,"answeredChars":0,"invalid":"empty","provider":"Nvidia"}
+{"ts":"2026-12-24T21:16:04.367Z","v":"1.0","prompt":"32a374b7c194","model":"nvidia/nemotron-3.5-super-vl:free","outcome":"usable","status":200,"ms":2255,"answeredChars":49,"provider":"Nvidia"}
+{"ts":"2026-12-24T21:16:10.124Z","v":"1.0","prompt":"32a374b7c194","model":"particle-ai/particle-1:free","outcome":"usable","status":200,"ms":2814,"answeredChars":46,"provider":"Particle AI"}
+{"ts":"2026-12-24T21:16:16.441Z","v":"1.0","prompt":"32a374b7c194","model":"prime-intellect/intellect-4:free","outcome":"rate_limited_upstream","status":429,"ms":64}
+{"ts":"2026-12-24T21:16:20.008Z","v":"1.0","prompt":"32a374b7c194","model":"recursive/flint-v1.1:free","outcome":"usable","status":200,"ms":4768,"answeredChars":49,"provider":"Recursive"}
+{"ts":"2026-12-24T21:16:28.279Z","v":"1.0","prompt":"32a374b7c194","model":"scaledown/toolcall:free","outcome":"other","status":400,"ms":52}
+{"ts":"2026-12-24T21:16:31.835Z","v":"1.0","prompt":"32a374b7c194","model":"z-ai/glm-5.3:free","outcome":"rate_limited_upstream","status":429,"ms":354}
