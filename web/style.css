@@ -1,0 +1,56 @@
+@font-face { font-family: 'Newsreader'; src: url(fonts/newsreader-latin-normal.woff2) format('woff2'); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: 'Newsreader'; src: url(fonts/newsreader-latin-ext-normal.woff2) format('woff2'); font-weight: 200 800; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F; }
+@font-face { font-family: 'Inter'; src: url(fonts/inter-latin-normal.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url(fonts/inter-latin-ext-normal.woff2) format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F; }
+:root { --paper: #faf9f5; --panel: #f0eee6; --ink: #141413; --ink-2: #3d3d3a; --ink-3: #5e5d58; --rule: #dcd9cd; --link: #a8482a; --good: #3b6d11; --some: #8a5a0a; --poor: #a32d2d; --none: #c9c6ba; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --paper: #141413; --panel: #1f1e1d; --ink: #faf9f5; --ink-2: #d8d6cc; --ink-3: #a3a199; --rule: #3a3935; --link: #e8967a; --good: #9bc66b; --some: #e2b04b; --poor: #f08a7b; --none: #4a4944; color-scheme: dark; } }
+* { box-sizing: border-box; }
+html { font-size: clamp(100%, 0.82rem + 0.32vw, 135%); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.55 'Inter', system-ui, sans-serif; }
+main { padding: clamp(1.25rem, 4vw, 4rem); display: grid; gap: clamp(2rem, 5vw, 3.5rem); }
+h1, h2 { font-family: 'Newsreader', Georgia, serif; font-weight: 500; margin: 0; letter-spacing: -0.012em; }
+h1 { font-size: clamp(2.4rem, 1.6rem + 3.6vw, 5rem); line-height: 1.02; }
+h2 { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.4rem); }
+p, ul { margin: 0; padding: 0; }
+ul { list-style: none; display: grid; gap: .35rem; }
+.lead { font-size: clamp(1.15rem, 1rem + .6vw, 1.5rem); color: var(--ink-2); margin-top: .6rem; }
+.meta, .note { color: var(--ink-3); font-size: .9rem; }
+.meta { margin-top: .5rem; }
+section { display: grid; gap: .75rem; }
+.wrap { border: 1px solid var(--rule); border-radius: .75rem; overflow: clip; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { text-align: left; vertical-align: middle; padding: .6rem .8rem; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); }
+th:last-child, td:last-child { border-right: 0; }
+tbody tr:last-child > * { border-bottom: 0; }
+tbody tr:nth-child(even) { background: var(--panel); }
+thead th { position: sticky; top: 0; background: var(--panel); font-weight: 600; font-size: .8rem; color: var(--ink-2); vertical-align: bottom; border-bottom: 2px solid var(--ink-3); white-space: nowrap; }
+tbody th { font-weight: 400; overflow-wrap: anywhere; }
+.name { display: block; font-weight: 600; line-height: 1.3; }
+.maker, .sub, .few { display: block; font-size: .75rem; color: var(--ink-3); }
+.sub { display: none; margin-top: .15rem; }
+th.c-rate, th.c-count, th.c-time, .c-rate, .c-count, .c-time { text-align: right; }
+.c-rate, .c-count, .c-time { width: 1%; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.c-why { color: var(--ink-2); }
+.c-days { width: 1%; white-space: nowrap; }
+.quiet { color: var(--ink-3); }
+.rate { display: block; font-weight: 700; }
+.rate.good { color: var(--good); } .rate.some { color: var(--some); } .rate.poor { color: var(--poor); } .rate.none { color: var(--ink-3); font-weight: 500; }
+.bar { display: block; width: 4.5rem; height: .3rem; margin: .3rem 0 0 auto; }
+.bar .track { fill: var(--rule); } .bar .good { fill: var(--good); } .bar .some { fill: var(--some); } .bar .poor { fill: var(--poor); }
+.strip { display: inline-flex; gap: .18rem; vertical-align: middle; }
+.strip i { width: .55rem; height: 1.25rem; border-radius: .12rem; background: var(--none); }
+.strip i.good { background: var(--good); } .strip i.some { background: var(--some); } .strip i.poor { background: var(--poor); }
+a { color: var(--link); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+footer { display: flex; flex-wrap: wrap; gap: .5rem 2rem; border-top: 1px solid var(--rule); padding-top: 1.25rem; font-size: .9rem; }
+/* Narrower screens keep a table: columns give way, and what they held moves under the model's name. */
+@media (max-width: 58rem) {
+  .c-why, .c-count { display: none; }
+  .sub { display: block; }
+}
+@media (max-width: 34rem) {
+  main { padding: 1rem; }
+  .c-days { display: none; }
+  th, td { padding: .5rem .55rem; }
+  .bar { width: 3.25rem; }
+}
