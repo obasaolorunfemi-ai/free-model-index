@@ -4,7 +4,7 @@ name: Page
 # OFF until you switch it on: it runs only when the repository variable FMI_PAGES_ENABLED is "true", with Pages set to "GitHub Actions" in Settings.
 on:
   workflow_run:
-    workflows: [Probe]
+    workflows: [Probe, Watch the catalogue]
     types: [completed]
   workflow_dispatch:
 
