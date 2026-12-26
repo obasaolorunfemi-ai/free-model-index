@@ -30,11 +30,13 @@ test('adds live figures across apps', () => {
   assert.equal(m.answered, 6);
   assert.deepEqual(m.apps, ['A', 'B']);
 });
-test('writes a page with no scripts, escaped names and both sections', () => {
+test('writes a page with only our own scripts, escaped names and both sections', () => {
   const html = page({ days: [{ date: '2026-12-26', models: [{ model: 'acme/a<b:free', n: 1, outcomes: { usable: 1 }, usableRate: 100, latencyP50Ms: 900 }] }], tested: '2026-12-26T05:43:59.216Z' });
-  assert.ok(!html.includes('<script'));
-  assert.ok(html.includes('Last tested 26 December 2026 at 05:43 UTC.'));
+  assert.deepEqual([...html.matchAll(/<script([^>]*)>([^<]*)/g)].map((m) => [m[1].trim(), m[2]]), [['src="theme.js"', ''], ['src="app.js" defer', '']]);
+  assert.ok(html.includes('26 December 2026 at 05:43 UTC'));
+  assert.ok(html.includes('<b>100</b>') && html.includes('1 of 1 tests got a usable answer.'));
   assert.ok(html.includes('<span class="name">a&lt;b</span><span class="maker">acme</span>'));
+  assert.ok(html.includes('<span class="logo">A</span>'), 'a maker with no logo gets a letter');
   assert.ok(!/style=/.test(html), 'no inline styles, the page forbids them');
   assert.ok(html.includes('No app publishes its figures yet.'));
   assert.ok(!/[\u2013\u2014\u2192\u2197]/.test(html), 'no long dashes or arrows');
@@ -50,4 +52,10 @@ test('lists changes newest first, leaves out what was there at the start, and es
   assert.ok(!html.includes('>old<'));
   assert.ok(html.includes('2 changes since Tuesday, 3 November 2026'));
   assert.ok(!/style=|[\u2013\u2014\u2192\u2197]/.test(html));
+});
+test('shows a maker\'s logo where there is one, and links to the sister sites', () => {
+  const html = page({ days: [{ date: '2026-12-26', models: [{ model: 'nvidia/x:free', n: 2, outcomes: { usable: 1, timeout: 1 }, usableRate: 50, latencyP50Ms: 900 }] }] });
+  assert.ok(html.includes('src="logos/nvidia.svg"'));
+  assert.ok(html.includes('https://lodestone.extrafemi.com/') && html.includes('https://naija-eval.extrafemi.com/'));
+  assert.ok(html.includes('1 of 1 failures.'));
 });
