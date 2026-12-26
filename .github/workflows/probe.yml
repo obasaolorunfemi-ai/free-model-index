@@ -37,6 +37,10 @@ jobs:
           FMI_OPENROUTER_API_KEY: ${{ secrets.FMI_OPENROUTER_API_KEY }}
         run: node src/run.mjs --from-catalog --max "${{ vars.FMI_MAX_MODELS || '15' }}" --daily-limit "${{ vars.FMI_DAILY_LIMIT || '45' }}" --out data-repo/probes
       # Whatever was recorded is kept even if the probe step stopped early (a refused key, our own limit).
+      # The usage reports apps publish, if any are listed in sources.json. A source that cannot be read is reported and skipped.
+      - name: Read the published figures
+        if: always()
+        run: node src/collect.mjs --out data-repo/live
       - name: Roll up the day
         if: always()
         run: node src/rollup.mjs --in data-repo/probes --out data-repo/daily

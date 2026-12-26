@@ -91,3 +91,13 @@ GitHub's scheduler is best effort and can start a run late, so every record carr
 - **Data** (everything under `data/`): [CC BY 4.0](LICENSE-DATA.md). Cite it as "Free Model Index, Extrafemi, <date>".
 
 It depends on one package, [`@extrafemi-ai/lodestone`](https://www.npmjs.com/package/@extrafemi-ai/lodestone), for its rate-limit reader and JSON parser, so the index classifies failures exactly as the library does.
+
+## The page
+
+`npm run site -- --data <data branch folder>` builds `site/`: one static page with no scripts and no third parties.
+
+It is published with GitHub Pages only when the repository variable `FMI_PAGES_ENABLED` is `true` (and Pages is set to "GitHub Actions" in the repository's settings).
+
+## Figures from live apps
+
+An app that runs on Lodestone can publish `await ai.usage()` at an address of its own. Add it to `sources.json` as `{ "id": "my-app", "name": "My app", "url": "https://..." }` and the index reads it after each probe run. Only counts and times for free OpenRouter models are kept, shown apart from the index's own tests.

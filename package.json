@@ -9,6 +9,7 @@
   "scripts": {
     "probe": "node src/run.mjs",
     "rollup": "node src/rollup.mjs",
+    "site": "node src/site.mjs",
     "test": "node --test test/*.test.mjs"
   },
   "dependencies": {
