@@ -31,9 +31,10 @@ test('adds live figures across apps', () => {
   assert.deepEqual(m.apps, ['A', 'B']);
 });
 test('writes a page with no scripts, escaped names and both sections', () => {
-  const html = page({ days: [{ date: '2026-12-26', models: [{ model: 'a<b:free', n: 1, outcomes: { usable: 1 }, usableRate: 100, latencyP50Ms: 900 }] }], updated: '2026-12-26T00:00:00Z' });
+  const html = page({ days: [{ date: '2026-12-26', models: [{ model: 'acme/a<b:free', n: 1, outcomes: { usable: 1 }, usableRate: 100, latencyP50Ms: 900 }] }], updated: '2026-12-26T00:00:00Z' });
   assert.ok(!html.includes('<script'));
-  assert.ok(html.includes('a&lt;b:free'));
+  assert.ok(html.includes('<span class="name">a&lt;b</span><span class="maker">acme</span>'));
+  assert.ok(!/style=/.test(html), 'no inline styles, the page forbids them');
   assert.ok(html.includes('No app publishes its figures yet.'));
   assert.ok(!/[\u2013\u2014\u2192\u2197]/.test(html), 'no long dashes or arrows');
 });

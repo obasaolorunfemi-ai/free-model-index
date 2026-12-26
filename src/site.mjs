@@ -52,21 +52,36 @@ export function sumLive(reports) {
     .sort((a, b) => b.answered + b.failed - (a.answered + a.failed) || a.model.localeCompare(b.model));
 }
 
-const rate = (r, n) => `<span class="rate ${level(r)}">${r === null ? 'Not rated' : `${r}%`}</span>${n !== undefined && n < 10 && r !== null ? '<span class="small">few tests</span>' : ''}`;
-const cell = (label, html, cls = '') => `<td data-label="${label}"${cls ? ` class="${cls}"` : ''}>${html}</td>`;
+/** A model id in two parts: the maker, and the name. Every model here is free, so ":free" is left off. */
+const named = (id) => { const i = id.indexOf('/'); return { maker: id.slice(0, Math.max(0, i)).replace(/^~/, ''), name: id.slice(i + 1).replace(/:free$/, '') }; };
+/** The model cell. What a narrow screen has no column for is repeated under the name, and shown only there. */
+const model = (id, reasons, count) => {
+  const { maker, name } = named(id);
+  return `<th scope="row" title="${esc(id)}"><span class="name">${esc(name)}</span><span class="maker">${esc(maker)}</span><span class="sub count">${esc(count)}</span>${reasons ? `<span class="sub why">${esc(reasons)}</span>` : ''}</th>`;
+};
+/** The rate with a bar under it. The bar is drawn with SVG attributes because the page allows no inline styles. */
+const rate = (r, n) => (r === null ? '<span class="rate none">Not rated</span>'
+  : `<span class="rate ${level(r)}">${r}%</span><svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="6"/><rect class="${level(r)}" width="${r}" height="6"/></svg>${n < 10 ? '<span class="few">few tests</span>' : ''}`);
+const table = (cols, rows) => `<div class="wrap"><table><thead><tr>${cols.map(([h, cls]) => `<th scope="col" class="${cls}">${h}</th>`).join('')}</tr></thead><tbody>\n${rows}\n</tbody></table></div>`;
+const cell = (cls, html) => `<td class="${cls}">${html}</td>`;
 
 export function page({ days, events = [], live = [], updated }) {
   const rows = summarise(days);
   const dates = days.map((d) => d.date);
-  const body = rows.map((m) => `<tr><th scope="row">${esc(m.model)}</th>${cell('Usable', rate(m.rate, m.n))}${cell('Tests', m.n)}${cell('Typical time', seconds(m.typicalMs))}${cell('Why not', m.n ? esc(why(m.outcomes)) || 'nothing failed' : m.refusedDirect ? 'refuses direct use' : 'not tested')}${cell('By day', `<span class="strip">${dates.map((d) => `<i class="${level(m.strip[d] ?? null)}" title="${d}: ${m.strip[d] === undefined || m.strip[d] === null ? 'no rating' : `${m.strip[d]}% usable`}"></i>`).join('')}</span>`)}</tr>`).join('\n');
+  const strip = (m) => `<span class="strip">${dates.map((d) => `<i class="${level(m.strip[d] ?? null)}" title="${d}: ${m.strip[d] === undefined || m.strip[d] === null ? 'no rating' : `${m.strip[d]}% usable`}"></i>`).join('')}</span>`;
+  const body = rows.map((m) => {
+    const failed = why(m.outcomes);
+    const reasons = m.n ? failed : m.refusedDirect ? 'refuses direct use' : 'not tested';
+    return `<tr>${model(m.model, reasons, `${m.n} tests`)}${cell('c-rate', rate(m.rate, m.n))}${cell('c-count', m.n)}${cell('c-time', seconds(m.typicalMs))}${cell('c-why', esc(reasons) || '<span class="quiet">nothing failed</span>')}${cell('c-days', strip(m))}</tr>`;
+  }).join('\n');
   const liveRows = sumLive(live);
   const liveBody = liveRows.map((m) => {
     const total = m.answered + m.failed;
-    return `<tr><th scope="row">${esc(m.model)}</th>${cell('Answered', rate(Math.round((m.answered / total) * 1000) / 10, total))}${cell('Attempts', total)}${cell('Average time', seconds(m.avgMs))}${cell('Why not', esc(why(m.why)) || 'nothing failed')}${cell('Seen by', esc(m.apps.join(', ')))}</tr>`;
+    const failed = why(m.why);
+    return `<tr>${model(m.model, failed, `${total} attempts`)}${cell('c-rate', rate(Math.round((m.answered / total) * 1000) / 10, total))}${cell('c-count', total)}${cell('c-time', seconds(m.avgMs))}${cell('c-why', esc(failed) || '<span class="quiet">nothing failed</span>')}${cell('c-days', esc(m.apps.join(', ')))}</tr>`;
   }).join('\n');
   const changes = events.filter((e) => e.kind === 'chat').slice(-10).reverse();
   const verb = { added: 'appeared', removed: 'was withdrawn', returned: 'came back' };
-  const table = (head, rowsHtml) => `<div class="wrap"><table><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>\n${rowsHtml}\n</tbody></table></div>`;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -88,12 +103,12 @@ export function page({ days, events = [], live = [], updated }) {
 <section aria-labelledby="probes">
 <h2 id="probes">Tested by the index</h2>
 <p class="note">Usable means a correct answer inside 24 seconds. Every model gets the same request.</p>
-${rows.length ? table(['Model', 'Usable', 'Tests', 'Typical time', 'Why not', 'By day'], body) : '<p>No tests yet.</p>'}
+${rows.length ? table([['Model', 'c-model'], ['Usable', 'c-rate'], ['Tests', 'c-count'], ['Typical time', 'c-time'], ['Why it failed', 'c-why'], [`Last ${dates.length} days`, 'c-days']], body) : '<p>No tests yet.</p>'}
 </section>
 <section aria-labelledby="live">
 <h2 id="live">Seen in live apps</h2>
 <p class="note">Counts published by apps that run on Lodestone. Their requests differ from one another, so these figures are kept apart from the tests above and are not a ranking.</p>
-${liveRows.length ? table(['Model', 'Answered', 'Attempts', 'Average time', 'Why not', 'Seen by'], liveBody) : '<p>No app publishes its figures yet.</p>'}
+${liveRows.length ? table([['Model', 'c-model'], ['Answered', 'c-rate'], ['Attempts', 'c-count'], ['Average time', 'c-time'], ['Why it failed', 'c-why'], ['Seen by', 'c-days']], liveBody) : '<p>No app publishes its figures yet.</p>'}
 </section>
 ${changes.length ? `<section aria-labelledby="changes"><h2 id="changes">Recent changes</h2><ul>${changes.map((e) => `<li><b>${esc(e.model)}</b> ${verb[e.event] ?? esc(e.event)} on ${esc(e.ts.slice(0, 10))}.</li>`).join('')}</ul></section>` : ''}
 <footer>
