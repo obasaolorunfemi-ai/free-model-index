@@ -1,0 +1,10 @@
+// index.extrafemi.com: the built page served as static files. No Worker code, so visits use none of the
+// account's daily request allowance. Published by .github/workflows/pages.yml after every test.
+{
+  "name": "free-model-index",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./site" },
+  "routes": [{ "pattern": "index.extrafemi.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}

@@ -101,3 +101,7 @@ It is published with GitHub Pages only when the repository variable `FMI_PAGES_E
 ## Figures from live apps
 
 An app that runs on Lodestone can publish `await ai.usage()` at an address of its own. Add it to `sources.json` as `{ "id": "my-app", "name": "My app", "url": "https://..." }` and the index reads it after each probe run. Only counts and times for free OpenRouter models are kept, shown apart from the index's own tests.
+
+## Hosting
+
+The page is published twice after every test: to GitHub Pages, and to https://index.extrafemi.com/ as static files on Cloudflare (`wrangler.jsonc`). The second needs two repository secrets, `CLOUDFLARE_API_TOKEN` (the "Edit Cloudflare Workers" template, limited to the one account and zone) and `CLOUDFLARE_ACCOUNT_ID`. Without them that step is skipped.
