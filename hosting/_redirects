@@ -1,0 +1,5 @@
+# index.extrafemi.com forwards to the page on Lodestone. These paths never reach this Worker on lodestone.extrafemi.com,
+# where its routes cover /models only.
+/ https://lodestone.extrafemi.com/models/ 301
+/changes https://lodestone.extrafemi.com/models/changes 301
+/changes.html https://lodestone.extrafemi.com/models/changes 301
