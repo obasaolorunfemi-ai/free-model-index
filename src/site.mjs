@@ -65,7 +65,48 @@ const rate = (r, n) => (r === null ? '<span class="rate none">Not rated</span>'
 const table = (cols, rows) => `<div class="wrap"><table><thead><tr>${cols.map(([h, cls]) => `<th scope="col" class="${cls}">${h}</th>`).join('')}</tr></thead><tbody>\n${rows}\n</tbody></table></div>`;
 const cell = (cls, html) => `<td class="${cls}">${html}</td>`;
 
-export function page({ days, events = [], live = [], updated }) {
+/** The time of the newest test in the records: what "last tested" means, whenever the page happens to be built. */
+export const lastTested = (records) => records.reduce((latest, r) => (typeof r.ts === 'string' && r.ts > latest ? r.ts : latest), '') || null;
+
+const PAGES = [['./', 'Dashboard'], ['changes.html', 'Changes'], [`${REPO}/blob/main/METHODOLOGY.md`, 'How the tests work']];
+const links = (current) => PAGES.map(([href, text]) => `<a href="${href}"${href === current ? ' aria-current="page"' : ''}>${text}</a>`).join('');
+
+/** Everything around a page's own content: head, header with a menu for phones and tablets, and the footer. */
+function frame({ current, title, description, script, content }) {
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; ${script ? "script-src 'self'; " : ''}base-uri 'none'; form-action 'none'">
+<title>${title}</title>
+<meta name="description" content="${description}">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+${script ? `<script src="${script}" defer></script>` : ''}
+</head>
+<body>
+<div class="bar-top">
+<a class="brand" href="./">Free Model Index</a>
+<nav class="nav-wide" aria-label="Site">${links(current)}</nav>
+<details class="nav-menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary><nav aria-label="Site">${links(current)}</nav></details>
+</div>
+<main>
+${content}
+</main>
+<footer class="site-foot">
+<div><p class="mark">Free Model Index</p><p>An open record of how reliably free AI models answer, so builders can pick one that works.</p></div>
+<nav aria-label="Pages"><h2>Pages</h2>${links(current)}</nav>
+<nav aria-label="Data"><h2>Data</h2><a href="${REPO}/tree/data">Raw records</a><a href="${REPO}">Source code</a><a href="${REPO}/blob/main/LICENSE-DATA.md">Data licence, CC BY 4.0</a></nav>
+<nav aria-label="Built by"><h2>Built by</h2><a href="https://labs.extrafemi.com/">Extrafemi Labs</a><a href="https://lodestone.extrafemi.com/">Lodestone</a><a href="https://naija-eval.extrafemi.com/">Naija Eval</a></nav>
+<p class="fine">© 2026 Extrafemi Labs. No cookies, no tracking.</p>
+</footer>
+</body>
+</html>
+`;
+}
+
+export function page({ days, live = [], tested }) {
   const rows = summarise(days);
   const dates = days.map((d) => d.date);
   const strip = (m) => `<span class="strip">${dates.map((d) => `<i class="${level(m.strip[d] ?? null)}" title="${d}: ${m.strip[d] === undefined || m.strip[d] === null ? 'no rating' : `${m.strip[d]}% usable`}"></i>`).join('')}</span>`;
@@ -80,25 +121,12 @@ export function page({ days, events = [], live = [], updated }) {
     const failed = why(m.why);
     return `<tr>${model(m.model, failed, `${total} attempts`)}${cell('c-rate', rate(Math.round((m.answered / total) * 1000) / 10, total))}${cell('c-count', total)}${cell('c-time', seconds(m.avgMs))}${cell('c-why', esc(failed) || '<span class="quiet">nothing failed</span>')}${cell('c-days', esc(m.apps.join(', ')))}</tr>`;
   }).join('\n');
-  const changes = events.filter((e) => e.kind === 'chat').slice(-10).reverse();
-  const verb = { added: 'appeared', removed: 'was withdrawn', returned: 'came back' };
-  return `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
-<title>Free Model Index | How reliably free AI models answer</title>
-<meta name="description" content="How reliably OpenRouter's free models answer a real request, tested three times a day.">
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<main>
-<header>
+  return frame({
+    current: './', title: 'Free Model Index | How reliably free AI models answer', description: "How reliably OpenRouter's free models answer a real request, tested three times a day.",
+    content: `<header>
 <h1>Free Model Index</h1>
 <p class="lead">How reliably OpenRouter's free models answer one fixed request, tested three times a day.</p>
-<p class="meta">Last ${dates.length} days of tests. Updated ${esc(when(updated))}.</p>
+<p class="meta">Last ${dates.length} days of tests. ${tested ? `Last tested ${esc(when(tested))}.` : 'No tests yet.'}</p>
 </header>
 <section aria-labelledby="probes">
 <h2 id="probes">Tested by the index</h2>
@@ -109,17 +137,43 @@ ${rows.length ? table([['Model', 'c-model'], ['Usable', 'c-rate'], ['Tests', 'c-
 <h2 id="live">Seen in live apps</h2>
 <p class="note">Counts published by apps that run on Lodestone. Their requests differ from one another, so these figures are kept apart from the tests above and are not a ranking.</p>
 ${liveRows.length ? table([['Model', 'c-model'], ['Answered', 'c-rate'], ['Attempts', 'c-count'], ['Average time', 'c-time'], ['Why it failed', 'c-why'], ['Seen by', 'c-days']], liveBody) : '<p>No app publishes its figures yet.</p>'}
-</section>
-${changes.length ? `<section aria-labelledby="changes"><h2 id="changes">Recent changes</h2><ul>${changes.map((e) => `<li><b>${esc(e.model)}</b> ${verb[e.event] ?? esc(e.event)} on ${esc(e.ts.slice(0, 10))}.</li>`).join('')}</ul></section>` : ''}
-<footer>
-<p><a href="${REPO}/blob/main/METHODOLOGY.md">How the tests work</a></p>
-<p><a href="${REPO}/tree/data">The raw data</a>, free to reuse with credit (CC BY 4.0).</p>
-<p><a href="https://lodestone.extrafemi.com/">Built with Lodestone</a></p>
-</footer>
-</main>
-</body>
-</html>
-`;
+</section>`,
+  });
+}
+
+const VERBS = { added: ['Appeared', 'good'], removed: ['Withdrawn', 'poor'], returned: ['Came back', 'some'] };
+const dayName = (iso) => new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso));
+
+/** Every change to the free list since watching began, newest first, one group a day. The models already there on the first day are not changes. */
+export function changesPage({ events }) {
+  const all = events.filter((e) => e.kind === 'chat' && VERBS[e.event]);
+  const changes = all.filter((e) => !e.baseline).sort((a, b) => b.ts.localeCompare(a.ts));
+  const began = all.map((e) => e.ts).sort()[0];
+  const byDay = new Map();
+  for (const e of changes) byDay.set(e.ts.slice(0, 10), [...(byDay.get(e.ts.slice(0, 10)) ?? []), e]);
+  const groups = [...byDay.entries()].map(([day, list]) => `<li class="day"><h2><time datetime="${day}">${dayName(day)}</time></h2><ul>${list.map((e) => {
+    const [verb, tone] = VERBS[e.event];
+    const { maker, name } = named(e.model);
+    return `<li class="change" data-type="${e.event}" data-text="${esc(`${e.model} ${verb}`.toLowerCase())}"><span class="chip ${tone}">${verb}</span><span class="name">${esc(name)}</span><span class="maker">${esc(maker)}</span></li>`;
+  }).join('')}</ul></li>`).join('\n');
+  const filters = [['', 'All'], ...Object.entries(VERBS).map(([k, [v]]) => [k, v])];
+  return frame({
+    current: 'changes.html', title: 'Changes | Free Model Index', description: "A searchable timeline of free models appearing on OpenRouter, being withdrawn and coming back.", script: 'changes.js',
+    content: `<header>
+<h1>Changes</h1>
+<p class="lead">Free models appearing on OpenRouter, being withdrawn and coming back.</p>
+<p class="meta">${changes.length} changes${began ? ` since ${esc(dayName(began))}` : ''}. Checked every hour.</p>
+</header>
+<div class="tools" hidden>
+<label class="search"><span>Search by model or maker</span><input type="search" id="q" autocomplete="off" placeholder="glm, particle, meta"></label>
+<div class="filters" role="group" aria-label="Kind of change">${filters.map(([k, v], i) => `<button type="button" data-filter="${k}" aria-pressed="${i === 0}">${v}</button>`).join('')}</div>
+<p class="count" id="count" aria-live="polite"></p>
+</div>
+<p id="none" hidden>Nothing matches that search.</p>
+<ol class="timeline">
+${groups || '<li>No changes yet.</li>'}
+</ol>`,
+  });
 }
 
 const lines = (file) => (existsSync(file) ? readFileSync(file, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
@@ -131,7 +185,11 @@ function main() {
   const data = get('--data', 'data'), out = get('--out', 'site');
   const days = jsons(join(data, 'daily')).slice(-DAYS);
   mkdirSync(out, { recursive: true });
-  writeFileSync(join(out, 'index.html'), page({ days, events: lines(join(data, 'events.jsonl')), live: jsons(join(data, 'live')), updated: new Date().toISOString() }));
+  const probes = join(data, 'probes');
+  const latest = existsSync(probes) ? readdirSync(probes).filter((f) => f.endsWith('.jsonl')).sort().slice(-2) : [];
+  const tested = lastTested(latest.flatMap((f) => lines(join(probes, f))));
+  writeFileSync(join(out, 'index.html'), page({ days, live: jsons(join(data, 'live')), tested }));
+  writeFileSync(join(out, 'changes.html'), changesPage({ events: lines(join(data, 'events.jsonl')) }));
   cpSync(new URL('../web', import.meta.url), out, { recursive: true });
   console.log(`page built in ${out} from ${days.length} days of tests`);
 }

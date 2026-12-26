@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { cleanReport, collect } from '../src/collect.mjs';
-import { page, summarise, sumLive } from '../src/site.mjs';
+import { changesPage, lastTested, page, summarise, sumLive } from '../src/site.mjs';
 
 const day = (date, outcomes, usableRate, n) => ({ date, models: [{ model: 'acme/one:free', n, outcomes, usableRate, latencyP50Ms: 2000 }] });
 const report = (models) => ({ schema: 'lodestone-usage/1', generatedAt: '2026-12-26T00:00:00Z', days: 7, models });
@@ -31,10 +31,23 @@ test('adds live figures across apps', () => {
   assert.deepEqual(m.apps, ['A', 'B']);
 });
 test('writes a page with no scripts, escaped names and both sections', () => {
-  const html = page({ days: [{ date: '2026-12-26', models: [{ model: 'acme/a<b:free', n: 1, outcomes: { usable: 1 }, usableRate: 100, latencyP50Ms: 900 }] }], updated: '2026-12-26T00:00:00Z' });
+  const html = page({ days: [{ date: '2026-12-26', models: [{ model: 'acme/a<b:free', n: 1, outcomes: { usable: 1 }, usableRate: 100, latencyP50Ms: 900 }] }], tested: '2026-12-26T05:43:59.216Z' });
   assert.ok(!html.includes('<script'));
+  assert.ok(html.includes('Last tested 26 December 2026 at 05:43 UTC.'));
   assert.ok(html.includes('<span class="name">a&lt;b</span><span class="maker">acme</span>'));
   assert.ok(!/style=/.test(html), 'no inline styles, the page forbids them');
   assert.ok(html.includes('No app publishes its figures yet.'));
   assert.ok(!/[\u2013\u2014\u2192\u2197]/.test(html), 'no long dashes or arrows');
+});
+test('takes the last test time from the records, not the build', () => {
+  assert.equal(lastTested([{ ts: '2026-12-26T05:43:00Z' }, { ts: '2026-12-25T21:00:00Z' }, {}]), '2026-12-26T05:43:00Z');
+  assert.equal(lastTested([]), null);
+});
+test('lists changes newest first, leaves out what was there at the start, and escapes names', () => {
+  const ev = (ts, model, event, more = {}) => ({ ts, model, event, kind: 'chat', ...more });
+  const html = changesPage({ events: [ev('2026-11-03T00:00:00Z', 'a/old:free', 'added', { baseline: true }), ev('2026-12-01T00:00:00Z', 'a/x<y:free', 'added'), ev('2026-12-05T00:00:00Z', 'a/gone:free', 'removed')] });
+  assert.ok(html.indexOf('gone') < html.indexOf('x&lt;y'));
+  assert.ok(!html.includes('>old<'));
+  assert.ok(html.includes('2 changes since Tuesday, 3 November 2026'));
+  assert.ok(!/style=|[\u2013\u2014\u2192\u2197]/.test(html));
 });
