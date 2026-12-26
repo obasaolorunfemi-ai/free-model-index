@@ -104,4 +104,4 @@ An app that runs on Lodestone can publish `await ai.usage()` at an address of it
 
 ## Hosting
 
-The page is published twice after every test: to GitHub Pages, and to https://index.extrafemi.com/ as static files on Cloudflare (`wrangler.jsonc`). The second needs two repository secrets, `CLOUDFLARE_API_TOKEN` (the "Edit Cloudflare Workers" template, limited to the one account and zone) and `CLOUDFLARE_ACCOUNT_ID`. Without them that step is skipped.
+The page is published twice after every test: to GitHub Pages, and to https://lodestone.extrafemi.com/models/ as static files on Cloudflare (`wrangler.jsonc`; https://index.extrafemi.com/ forwards there). The second needs two repository secrets, `CLOUDFLARE_API_TOKEN` (the "Edit Cloudflare Workers" template, limited to the one account and zone) and `CLOUDFLARE_ACCOUNT_ID`. Without them that step is skipped. To lay it out locally: `scripts/cloudflare-build.sh <data directory>`.

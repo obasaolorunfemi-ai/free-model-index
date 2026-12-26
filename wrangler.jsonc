@@ -1,10 +1,15 @@
-// index.extrafemi.com: the built page served as static files. No Worker code, so visits use none of the
-// account's daily request allowance. Published by .github/workflows/pages.yml after every test.
+// lodestone.extrafemi.com/models: the built page served as static files, on two routes that sit in front of
+// Lodestone's own site. index.extrafemi.com forwards there. No Worker code, so visits use none of the account's
+// daily request allowance. Published by .github/workflows/pages.yml after every test.
 {
   "name": "free-model-index",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./site" },
-  "routes": [{ "pattern": "index.extrafemi.com", "custom_domain": true }],
+  "assets": { "directory": "./dist", "html_handling": "auto-trailing-slash" },
+  "routes": [
+    { "pattern": "lodestone.extrafemi.com/models", "zone_name": "extrafemi.com" },
+    { "pattern": "lodestone.extrafemi.com/models/*", "zone_name": "extrafemi.com" },
+    { "pattern": "index.extrafemi.com", "custom_domain": true }
+  ],
   "workers_dev": false,
   "preview_urls": false
 }

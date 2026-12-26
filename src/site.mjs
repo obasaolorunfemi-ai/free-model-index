@@ -87,7 +87,7 @@ function frame({ current, title, description, script, content }) {
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; script-src 'self'; base-uri 'none'; form-action 'none'">
 <title>${title}</title>
 <meta name="description" content="${description}">
-<link rel="canonical" href="https://index.extrafemi.com/${current === './' ? '' : current.replace(/\.html$/, '')}">
+<link rel="canonical" href="https://lodestone.extrafemi.com/models/${current === './' ? '' : current.replace(/\.html$/, '')}">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 <script src="theme.js"></script>
