@@ -73,10 +73,18 @@ const cell = (cls, html) => `<td class="${cls}">${html}</td>`;
 /** The time of the newest test in the records: what "last tested" means, whenever the page happens to be built. */
 export const lastTested = (records) => records.reduce((latest, r) => (typeof r.ts === 'string' && r.ts > latest ? r.ts : latest), '') || null;
 
-const PAGES = [['./', 'Dashboard'], ['changes.html', 'Changes'], [`${REPO}/blob/main/METHODOLOGY.md`, 'How the tests work'], ['https://lodestone.extrafemi.com/', 'Lodestone'], ['https://naija-eval.extrafemi.com/', 'Naija Eval']];
-const links = (current) => PAGES.map(([href, text]) => `<a href="${href}"${href === current ? ' aria-current="page"' : ''}>${text}</a>`).join('');
+/** The menu, in the same categories as Lodestone's, so the two read as one site. Each entry is [address, name, a line about it]. */
+const LS = 'https://lodestone.extrafemi.com';
+const MENU = [
+  ['How it works', [[`${LS}/using-it/`, 'Using it', 'What a tool writes'], [`${LS}/model-lists/`, 'Model lists', 'Lists that keep themselves alive'], [`${LS}/getting-smarter/`, 'Getting smarter', 'Scorecards choose the order'], [`${LS}/when-everything-fails/`, 'When everything fails', 'Each failure, in plain words'], [`${LS}/limits/`, 'Honest limits', 'What it does not do yet']]],
+  ['Proof', [[`${LS}/providers/`, 'Providers', 'How far each was checked'], [`${LS}/where-it-runs/`, 'Where it runs', 'Netlify, Workers, Base44, Vercel, Render'], [`${LS}/runs-on-lodestone/`, 'Runs on Lodestone', 'The tools that use it'], [`${LS}/paper/`, 'Technical paper', 'Design, security, evaluation, limits']]],
+  ['Free Model Index', [['./', 'Dashboard', 'Which free models answer'], ['changes.html', 'Changes', 'Models that appeared and left'], [`${REPO}/blob/main/METHODOLOGY.md`, 'How the tests work', 'What counts as a usable answer'], [`${REPO}/tree/data`, 'Raw records', 'Every test, to download']]],
+  ['Reference', [[`${LS}/docs/`, 'Docs', 'Stores, budgets, runtimes'], [`${LS}/code-map/`, 'Code map', 'Where each piece lives'], [`${LS}/changelog/`, 'Changelog', 'What changed, and what broke'], [`${LS}/security/`, 'Security', 'Reporting, and what is checked']]],
+  ['Project', [['https://github.com/obasaolorunfemi-ai/lodestone', 'GitHub', 'Source and issues'], ['https://www.npmjs.com/package/@extrafemi-ai/lodestone', 'npm', '@extrafemi-ai/lodestone'], ['https://naija-eval.extrafemi.com/', 'Naija Eval', 'N-ATLaS tested in the open'], ['https://labs.extrafemi.com/', 'Extrafemi Labs', 'The studio that builds these']]],
+];
+const menu = (current) => `<nav class="menu-cats" aria-label="Site"><a class="cat" href="${LS}/">Home</a>${MENU.map(([title, items]) => `<details name="cat"${items.some(([href]) => href === current) ? ' open' : ''}><summary class="cat">${title}</summary><div class="cat-list">${items.map(([href, name, about]) => `<a href="${href}"${href === current ? ' aria-current="page"' : ''}><span class="n">${name}</span><span class="d">${about}</span></a>`).join('')}</div></details>`).join('')}</nav>`;
 
-/** Everything around a page's own content: head, header with a theme switch and a menu for phones and tablets, and the footer.
+/** Everything around a page's own content: head, header with a theme switch and a menu that opens over the page, and the footer.
  *  The page is light unless the reader chooses dark; theme.js runs before the page is drawn so a choice does not flash. */
 function frame({ current, title, description, script, content }) {
   return `<!doctype html>
@@ -84,11 +92,15 @@ function frame({ current, title, description, script, content }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <title>${title}</title>
 <meta name="description" content="${description}">
 <link rel="canonical" href="https://lodestone.extrafemi.com/models/${current === './' ? '' : current.replace(/\.html$/, '')}">
-<link rel="icon" href="data:,">
+<link rel="icon" href="free-model-index-favicon.ico" sizes="48x48">
+<link rel="icon" href="free-model-index-favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="free-model-index-touch-icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#12261d">
 <link rel="stylesheet" href="style.css">
 <script src="theme.js"></script>
 <script src="${script}" defer></script>
@@ -97,9 +109,8 @@ function frame({ current, title, description, script, content }) {
 <div class="board">
 <header class="bar-top">
 <a class="brand" href="./"><i></i>Free Model Index</a>
-<nav class="nav-wide" aria-label="Site">${links(current)}</nav>
 <button type="button" id="theme" class="theme" hidden>Dark</button>
-<details class="nav-menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary><nav aria-label="Site">${links(current)}</nav></details>
+<details class="nav-menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary><div class="sheet-menu">${menu(current)}</div></details>
 </header>
 ${content}
 <footer class="site-foot">

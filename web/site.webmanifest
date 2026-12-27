@@ -1,0 +1,13 @@
+{
+  "name": "Free Model Index",
+  "short_name": "Model Index",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e3e7dd",
+  "theme_color": "#12261d",
+  "icons": [
+    { "src": "free-model-index-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "free-model-index-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
