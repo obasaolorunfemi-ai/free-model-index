@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-26T23:46:02.402Z",
+  "updated": "2026-12-27T06:00:02.784Z",
   "models": {
     "~recursive/flint-latest:free": {
       "kind": "chat",
       "status": "active",
       "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-27"
     },
     "~z-ai/glm-latest:free": {
       "kind": "chat",
       "status": "active",
       "firstSeen": "2026-12-14",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-27"
     },
     "apodex/apodex-1.1-mini:free": {
       "kind": "chat",
@@ -45,13 +45,13 @@
       "kind": "chat",
       "status": "active",
       "firstSeen": "2026-11-03",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-27"
     },
     "google/gemma-4-31b-it:free": {
       "kind": "chat",
       "status": "active",
       "firstSeen": "2026-11-03",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-27"
     },
     "inclusionai/ling-3.2-flash:free": {
       "kind": "chat",
@@ -71,7 +71,7 @@
       "kind": "chat",
       "status": "active",
       "firstSeen": "2026-11-07",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-27"
     },
     "meta/muse-ember-1.1:free": {
       "kind": "chat",
@@ -84,13 +84,13 @@
       "kind": "chat",
       "status": "active",
       "firstSeen": "2026-11-03",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-27"
     },
     "nvidia/nemotron-3-ultra-550b-a55b:free": {
       "kind": "chat",
       "status": "active",
       "firstSeen": "2026-11-03",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-27"
     },
     "nvidia/nemotron-3.5-content-safety:free": {
       "kind": "excluded",
@@ -103,25 +103,25 @@
       "kind": "chat",
       "status": "active",
       "firstSeen": "2026-11-03",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-27"
     },
     "nvidia/nemotron-3.5-super-vl:free": {
       "kind": "chat",
       "status": "active",
       "firstSeen": "2026-11-03",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-27"
     },
     "particle-ai/particle-1:free": {
       "kind": "chat",
       "status": "active",
       "firstSeen": "2026-11-13",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-27"
     },
     "prime-intellect/intellect-4:free": {
       "kind": "chat",
       "status": "active",
       "firstSeen": "2026-12-19",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-27"
     },
     "recursive/flint-v1.0:free": {
       "kind": "chat",
@@ -134,7 +134,7 @@
       "kind": "chat",
       "status": "active",
       "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-27"
     },
     "scaledown/toolcall-fast:free": {
       "kind": "chat",
@@ -147,7 +147,7 @@
       "kind": "chat",
       "status": "active",
       "firstSeen": "2026-12-01",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-27"
     },
     "thinkingmachines/inkling-2-small:free": {
       "kind": "chat",
@@ -181,7 +181,7 @@
       "kind": "chat",
       "status": "active",
       "firstSeen": "2026-12-14",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-27"
     }
   }
 }
