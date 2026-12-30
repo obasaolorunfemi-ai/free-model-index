@@ -53,4 +53,13 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           scripts/cloudflare-build.sh data-repo
-          npx --yes wrangler@4.177.0 deploy
+          # A rejected token (code 10000) only warns: the GitHub Pages copy is already published by now, and
+          # every run would otherwise send a failure email until the secret is replaced. Anything else still fails.
+          set +e
+          npx --yes wrangler@4.177.0 deploy 2>&1 | tee deploy.log
+          status=${PIPESTATUS[0]}
+          if [ "$status" -ne 0 ] && grep -q 'code: 10000' deploy.log; then
+            echo '::warning title=Index not published::Cloudflare rejected CLOUDFLARE_API_TOKEN, so lodestone.extrafemi.com/models was not updated. Replace the secret.'
+            exit 0
+          fi
+          exit "$status"
