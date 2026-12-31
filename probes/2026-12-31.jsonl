@@ -12,3 +12,17 @@
 {"ts":"2026-12-31T06:06:09.872Z","v":"1.0","prompt":"32a374b7c194","model":"recursive/flint-v1.1:free","outcome":"usable","status":200,"ms":3616,"answeredChars":49,"provider":"Recursive"}
 {"ts":"2026-12-31T06:06:16.991Z","v":"1.0","prompt":"32a374b7c194","model":"scaledown/toolcall:free","outcome":"other","status":400,"ms":39}
 {"ts":"2026-12-31T06:06:20.532Z","v":"1.0","prompt":"32a374b7c194","model":"z-ai/glm-5.3:free","outcome":"rate_limited_upstream","status":429,"ms":399}
+{"ts":"2026-12-31T16:19:29.027Z","v":"1.0","prompt":"32a374b7c194","model":"~recursive/flint-latest:free","outcome":"usable","status":200,"ms":4736,"answeredChars":49,"provider":"Recursive"}
+{"ts":"2026-12-31T16:19:37.264Z","v":"1.0","prompt":"32a374b7c194","model":"~z-ai/glm-latest:free","outcome":"rate_limited_upstream","status":429,"ms":535}
+{"ts":"2026-12-31T16:19:41.301Z","v":"1.0","prompt":"32a374b7c194","model":"google/gemma-4-26b-a4b-it:free","outcome":"rate_limited_upstream","status":429,"ms":585}
+{"ts":"2026-12-31T16:19:45.387Z","v":"1.0","prompt":"32a374b7c194","model":"google/gemma-4-31b-it:free","outcome":"rate_limited_upstream","status":429,"ms":124}
+{"ts":"2026-12-31T16:19:49.014Z","v":"1.0","prompt":"32a374b7c194","model":"liquid/lfm-3-1.7b:free","outcome":"rate_limited_upstream","status":429,"ms":225}
+{"ts":"2026-12-31T16:19:52.742Z","v":"1.0","prompt":"32a374b7c194","model":"nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","outcome":"usable","status":200,"ms":861,"answeredChars":55,"provider":"Nvidia"}
+{"ts":"2026-12-31T16:19:57.107Z","v":"1.0","prompt":"32a374b7c194","model":"nvidia/nemotron-3-ultra-550b-a55b:free","outcome":"usable","status":200,"ms":1566,"answeredChars":55,"provider":"Nvidia"}
+{"ts":"2026-12-31T16:20:02.176Z","v":"1.0","prompt":"32a374b7c194","model":"nvidia/nemotron-3.5-lightning:free","outcome":"unusable","status":200,"ms":4167,"answeredChars":0,"invalid":"empty","provider":"Nvidia"}
+{"ts":"2026-12-31T16:20:09.845Z","v":"1.0","prompt":"32a374b7c194","model":"nvidia/nemotron-3.5-super-vl:free","outcome":"usable","status":200,"ms":4581,"answeredChars":49,"provider":"Nvidia"}
+{"ts":"2026-12-31T16:20:17.929Z","v":"1.0","prompt":"32a374b7c194","model":"particle-ai/particle-1:free","outcome":"rate_limited_upstream","status":429,"ms":132}
+{"ts":"2026-12-31T16:20:21.564Z","v":"1.0","prompt":"32a374b7c194","model":"prime-intellect/intellect-4:free","outcome":"unusable","status":200,"ms":1006,"answeredChars":0,"invalid":"empty","provider":"PrimeIntellect"}
+{"ts":"2026-12-31T16:20:26.073Z","v":"1.0","prompt":"32a374b7c194","model":"recursive/flint-v1.1:free","outcome":"usable","status":200,"ms":5267,"answeredChars":49,"provider":"Recursive"}
+{"ts":"2026-12-31T16:20:34.842Z","v":"1.0","prompt":"32a374b7c194","model":"scaledown/toolcall:free","outcome":"other","status":400,"ms":47}
+{"ts":"2026-12-31T16:20:38.390Z","v":"1.0","prompt":"32a374b7c194","model":"z-ai/glm-5.3:free","outcome":"rate_limited_upstream","status":429,"ms":414}
